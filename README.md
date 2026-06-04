@@ -85,3 +85,11 @@ python -m crawler_mcp.server --transport streamable-http --host 0.0.0.0 --port $
 pip install -e ".[dev]"
 pytest
 ```
+
+홈페이지가 호출하는 원본 행사 API와 MCP 크롤링 결과를 비교하려면:
+
+```bash
+python scripts/matching_report.py --force-refresh
+```
+
+비교 항목은 카테고리별 건수, 아이템 ID, 제목, 기간, 시작일, 종료일, 층, 장소입니다.
