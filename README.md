@@ -2,6 +2,12 @@
 
 Python 기반 MCP 서버입니다. 현대백화점 압구정본점 행사안내 페이지에서 `쇼핑뉴스`, `사은행사`, `문화이벤트` 항목을 수집하고, 이미지 URL/이미지 자체는 제외한 텍스트 정보만 JSON으로 제공합니다.
 
+GitHub 저장소:
+
+```text
+https://github.com/vasco989k/CRAWLER_MCP
+```
+
 대상 URL:
 
 ```text
@@ -68,10 +74,17 @@ python -m crawler_mcp.server --transport streamable-http --host 0.0.0.0 --port 8
 
 `render.yaml`을 포함했습니다.
 
-1. 이 저장소를 GitHub에 push합니다.
-2. Render에서 `New +` → `Blueprint`를 선택합니다.
-3. GitHub 저장소를 연결합니다.
-4. Render가 `render.yaml`을 읽어 빌드/시작 명령을 자동 구성합니다.
+원클릭 배포:
+
+```text
+https://render.com/deploy?repo=https://github.com/vasco989k/CRAWLER_MCP
+```
+
+수동 배포:
+
+1. Render에서 `New +` → `Blueprint`를 선택합니다.
+2. GitHub 저장소 `vasco989k/CRAWLER_MCP`를 연결합니다.
+3. Render가 `render.yaml`을 읽어 빌드/시작 명령을 자동 구성합니다.
 
 시작 명령:
 
