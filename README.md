@@ -54,7 +54,7 @@ HTTP 기반 MCP 서버로 실행하려면:
 python -m crawler_mcp.server --transport streamable-http --host 0.0.0.0 --port 8000
 ```
 
-MCP와 REST API를 함께 실행하려면:
+MCP와 REST API를 함께 실행하려면 `http` 또는 `streamable-http` transport를 사용합니다.
 
 ```bash
 python -m crawler_mcp.server --transport http --host 0.0.0.0 --port 8000
@@ -78,7 +78,7 @@ python -m crawler_mcp.server --transport http --host 0.0.0.0 --port 8000
 
 ## REST API
 
-`--transport http`로 실행하면 기존 MCP 엔드포인트 `/mcp`와 함께 REST 엔드포인트도 사용할 수 있습니다.
+`--transport http` 또는 `--transport streamable-http`로 실행하면 기존 MCP 엔드포인트 `/mcp`와 함께 REST 엔드포인트도 사용할 수 있습니다.
 
 ### `GET /api/events`
 

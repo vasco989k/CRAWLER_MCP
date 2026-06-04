@@ -105,7 +105,7 @@ def main() -> None:
         if args.transport != "stdio" and getattr(settings, "transport_security", None):
             settings.transport_security.enable_dns_rebinding_protection = False
 
-    if args.transport == "http":
+    if args.transport in {"http", "streamable-http"}:
         import uvicorn
 
         uvicorn.run(create_app(), host=args.host, port=args.port)
