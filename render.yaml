@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: crawler-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m crawler_mcp.server --transport streamable-http --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: HYUNDAI_CACHE_DIR
+        value: /tmp/crawler-mcp-cache
