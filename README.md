@@ -54,6 +54,12 @@ HTTP 기반 MCP 서버로 실행하려면:
 python -m crawler_mcp.server --transport streamable-http --host 0.0.0.0 --port 8000
 ```
 
+MCP와 REST API를 함께 실행하려면:
+
+```bash
+python -m crawler_mcp.server --transport http --host 0.0.0.0 --port 8000
+```
+
 ## MCP 도구
 
 ### `get_hyundai_events`
@@ -69,6 +75,35 @@ python -m crawler_mcp.server --transport streamable-http --host 0.0.0.0 --port 8
 - `Event`: 문화이벤트 목록
 - `cache`: 캐시 날짜, 경로, 캐시 히트 여부
 - `source`, `branchCd`, `collectedAt`
+
+## REST API
+
+`--transport http`로 실행하면 기존 MCP 엔드포인트 `/mcp`와 함께 REST 엔드포인트도 사용할 수 있습니다.
+
+### `GET /api/events`
+
+```bash
+curl -X GET "http://127.0.0.1:8000/api/events?force_refresh=false" \
+  -H "Accept: application/json"
+```
+
+### `POST /api/events`
+
+```bash
+curl -X POST "http://127.0.0.1:8000/api/events" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "force_refresh": false
+  }'
+```
+
+### `GET /health`
+
+```bash
+curl -X GET "http://127.0.0.1:8000/health" \
+  -H "Accept: application/json"
+```
 
 ## Render 배포
 
@@ -89,7 +124,7 @@ https://render.com/deploy?repo=https://github.com/vasco989k/CRAWLER_MCP
 시작 명령:
 
 ```bash
-python -m crawler_mcp.server --transport streamable-http --host 0.0.0.0 --port $PORT
+python -m crawler_mcp.server --transport http --host 0.0.0.0 --port $PORT
 ```
 
 ## 테스트
